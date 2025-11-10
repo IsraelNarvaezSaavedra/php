@@ -19,12 +19,14 @@ class Producto extends Entidad
   
     public function __construct(
     public string $nombre,
-    public float $precio
+    public float $precio,
+    public int $stock,
+    public string $descripcion
   ) {}
   
     public static function vacio(): self
     {
-        return new self("", 0.0);
+        return new self("", 0.0, 0, "");
     }
   
     /**
@@ -33,9 +35,11 @@ class Producto extends Entidad
     public function toArray(): array
     {
         return [
-            'id'      => $this->getId(),
-            'nombre'  => $this->nombre,
-            'precio'     => $this->precio
+            'id'            => $this->getId(),
+            'nombre'        => $this->nombre,
+            'precio'        => $this->precio,
+            'stock'         => $this->stock,
+            'descripcion'   => $this->descripcion  
         ];
     }
 }
